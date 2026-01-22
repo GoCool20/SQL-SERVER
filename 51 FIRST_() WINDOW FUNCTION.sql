@@ -1,0 +1,17 @@
+--FIRST_VALUE()
+SELECT * FROM EmployeeSalaries
+
+--AS THE NAME SUGGEST IT ONLY SHOWS THE FIRST NAME 
+SELECT *, 
+FIRST_VALUE(EmployeeName) OVER(ORDER BY Salary ASC) [EMP_NAME],
+FIRST_VALUE(Salary) OVER(ORDER BY Salary ASC) [MINIMUM SALARY]
+FROM EmployeeSalaries
+
+SELECT *,
+FIRST_VALUE(EmployeeID) OVER(PARTITION BY Department ORDER BY Salary)
+FROM EmployeeSalaries
+
+SELECT *,
+FIRST_VALUE(EmployeeID) OVER(PARTITION BY Department ORDER BY Salary)[FirstEmpID],
+FIRST_VALUE(EmployeeName) OVER(PARTITION BY Department ORDER BY Salary)
+FROM EmployeeSalaries

@@ -1,0 +1,20 @@
+-- ISNULL AND COALESCE FUNCTION
+
+SELECT * FROM Customers
+
+SELECT ISNULL(NULL,'1 st value null')
+
+SELECT ISNULL('GOKUL',NULL)
+
+SELECT ISNULL(NULL,NULL)
+
+SELECT COALESCE('A','B','C')
+
+SELECT COALESCE(NULL,'B','C')
+
+SELECT COALESCE(NULL,NULL,'C')
+
+SELECT ISNULL(Email,'Email NA'), ISNULL(PhoneNumber,'PH NA') FROM Customers
+
+SELECT CustomerID, COALESCE(Email,PhoneNumber,'Contact NA') [Contact] 
+FROM Customers 

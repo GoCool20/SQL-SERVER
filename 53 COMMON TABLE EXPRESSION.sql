@@ -1,0 +1,57 @@
+ /*
+ A Common table expression (CTE) is a temperory result set that you can reference within a
+ SELECT, INSERT, UPDATE, OR DELETE Statement. CTEs are defined using the WITH keyword,
+ and they can make complex queries easier to write, understan and maintain by breaking them into simpler parts
+ */
+ 
+
+SELECT * FROM #TEMP1
+
+--EXAMPLE1 CTE:
+WITH CTE AS (
+SELECT * FROM #TEMP1
+)
+SELECT * FROM CTE
+
+--EXAMPLE 2 CTE 
+WITH TEST_CTE AS(
+SELECT EmployeeID,FirstName FROM #TEMP1 WHERE EmployeeID IN(2,4)
+)
+SELECT * FROM TEST_CTE
+
+--EXAMPLE 3 CTE:
+WITH [COMMON TABLE EXPRESSION] AS (
+SELECT * FROM #TEMP1 WHERE EmployeeID IN(1,2,3)
+)
+SELECT * FROM [COMMON TABLE EXPRESSION]
+
+--EXAMPLE 4 CTE:
+WITH [COMMON TABLE EXPRESSION] AS (
+SELECT * FROM #TEMP1 WHERE EmployeeID IN(1,2,3)
+)
+SELECT * INTO #TEMP2 FROM [COMMON TABLE EXPRESSION]
+
+SELECT * FROM #TEMP2
+
+--EXAMPLE 5 CTE:
+WITH CTE_2 AS(
+SELECT * FROM #TEMP1 WHERE EmployeeID IN(2,4,6)
+)
+UPDATE #TEMP2 SET EmployeeID = 101 WHERE EmployeeID IN(SELECT DISTINCT EmployeeID FROM CTE_2)
+
+
+--EXAMPLE 6 CTE:
+WITH CTE_3 AS(
+SELECT * FROM #TEMP1 WHERE EmployeeID = 1
+)
+DELETE FROM #TEMP1 WHERE EmployeeID IN(SELECT DISTINCT EmployeeID FROM CTE_3)
+
+SELECT * FROM #TEMP1
+
+
+--EXAMPLE 6 CTE:
+WITH CTE_4 AS(
+SELECT * FROM #TEMP1 WHERE EmployeeID IN(101)
+)
+INSERT INTO #TEMP1 SELECT * FROM CTE_4
+

@@ -1,0 +1,23 @@
+/*
+SQL LIKE OPERATOR
+	% -  MATCHES ANY NUMBER OF CHARACTERS (0 OR MORE)
+	_ - MATCHES EXACTLY ONE CHARACTER
+
+	THE LIKE OPERATOR IS USED IN SQL TO SEARCH FOR PATTERNS IN TEXT VALUES.
+	IT IS MAINLY USED WITH THE WHERE CLAUSE
+	
+	FOR EX.
+		1)WHERE Name LIKE 'G%';
+
+		2)WHERE Name LIKE 'Ra%';
+		
+		3)WHERE City LIKE '%pur';
+	
+		4)WHERE Email LIKE '%gmail%';
+
+		5)WHERE Code LIKE 'A_3'; -- match exactly one character
+		
+		6)WHERE Code LIKE 'A___2'; -- match exactly three character
+
+*/
+

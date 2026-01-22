@@ -1,0 +1,9 @@
+use Test_Index
+SELECT  * FROM Employees
+
+--CREATING INDEX ON EMPLOYEES(SALARY)
+CREATE INDEX IX_1 ON Employees(Salary DESC)
+
+CREATE INDEX IX_2 ON DBO.Employees(FirstName,LastName)
+
+DROP INDEX EMPLOYEES.IX_1
